@@ -12,7 +12,7 @@ def _():
     from pandas import Series, DataFrame
 
 
-    return DataFrame, np
+    return DataFrame, np, pd
 
 
 @app.cell
@@ -29,6 +29,16 @@ def _(DataFrame, np):
 @app.cell
 def _(df):
     df.sum()
+    return
+
+
+@app.cell
+def _(pd):
+    filename = 'nyc_taxi_2025-11.parquet'
+
+    taxi_df = pd.read_parquet(filename)
+
+    taxi_df.describe()
     return
 
 
